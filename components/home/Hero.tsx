@@ -1,9 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { siteConfig } from "@/lib/config";
 import type { Dictionary } from "@/lib/i18n";
 import { AvailabilityBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { KofiIcon } from "@/components/ui/KofiIcon";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroNetwork } from "@/components/home/HeroNetwork";
@@ -31,7 +29,10 @@ export function Hero({ home }: { home: Dictionary["home"] }) {
           <div className="lg:col-span-7">
             <Reveal>
               <div className="flex flex-wrap items-center gap-4">
-                <AvailabilityBadge label={home.availabilityBadge} />
+                <AvailabilityBadge
+                  label={home.availabilityBadge}
+                  meta={home.availabilityQuarter}
+                />
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-subtle">
                   {home.buildTag}
                 </span>
@@ -39,7 +40,7 @@ export function Hero({ home }: { home: Dictionary["home"] }) {
             </Reveal>
 
             <Reveal delay={0.06}>
-              <h1 className="mt-7 font-display text-[clamp(2.5rem,6.4vw,4.6rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-fg">
+              <h1 className="mt-7 font-display text-[clamp(2.25rem,6.4vw,4.6rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-fg">
                 <span className="block">{home.heroPrefix}</span>
                 <RotatingWord words={home.rotatingWords} />
               </h1>
@@ -47,8 +48,7 @@ export function Hero({ home }: { home: Dictionary["home"] }) {
 
             <Reveal delay={0.12}>
               <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-fg-body sm:text-base">
-                {home.heroDesc}{" "}
-                <span className="text-fg-strong">{home.heroDescHighlight}</span>
+                {home.heroDesc}
               </p>
             </Reveal>
 
@@ -65,25 +65,6 @@ export function Hero({ home }: { home: Dictionary["home"] }) {
                   </Button>
                 </Magnetic>
               </div>
-
-              <a
-                href={siteConfig.social.kofi}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted transition-colors duration-200 hover:text-acid"
-              >
-                <KofiIcon
-                  size={15}
-                  className="text-acid transition-transform duration-200 group-hover:scale-110"
-                />
-                <span className="link-underline">{home.supportKofi}</span>
-                <ArrowUpRight
-                  size={13}
-                  strokeWidth={2}
-                  aria-hidden="true"
-                  className="text-fg-subtle transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-acid"
-                />
-              </a>
             </Reveal>
 
             <Reveal delay={0.24}>

@@ -11,9 +11,11 @@ export function StatusDot({ className }: { className?: string }) {
 
 export function AvailabilityBadge({
   label,
+  meta,
   compact = false,
 }: {
   label: string;
+  meta?: string;
   compact?: boolean;
 }) {
   return (
@@ -25,6 +27,12 @@ export function AvailabilityBadge({
     >
       <StatusDot />
       {label}
+      {meta && (
+        <>
+          <span className="h-3 w-px bg-current opacity-40" aria-hidden="true" />
+          <span>{meta}</span>
+        </>
+      )}
     </span>
   );
 }

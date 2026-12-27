@@ -80,8 +80,6 @@ export const en = {
     hireMe: "Hire me",
     startProject: "Start a project",
     drawerEyebrow: "// Navigation",
-    supportAria: "Support on Ko-fi",
-    supportLabel: "Support on Ko-fi",
   },
   footer: {
     tagline:
@@ -145,25 +143,19 @@ export const en = {
     },
   },
   home: {
-    supportKofi: "Support on Ko-fi",
-    availabilityBadge: "Available for Freelance",
+    availabilityBadge: "Available for Projects",
+    availabilityQuarter: "Q1 2027",
     buildTag: "BUILD.2026",
-    heroPrefix: "I craft",
-    rotatingWords: [
-      "AI-powered tools",
-      "modern web apps",
-      "automation systems",
-      "immersive interfaces",
-    ],
+    heroPrefix: "I build",
+    rotatingWords: ["web apps", "fast websites", "AI chatbots", "automations"],
     heroDesc:
-      "Teenage developer pushing boundaries — modern web apps, AI-powered solutions and immersive 3D experiences.",
-    heroDescHighlight: "Building toward freelance work and college.",
+      "Custom websites, AI chatbots, and web apps — fast code built to bring clients and automate manual work.",
     viewProjects: "View Projects",
     workTogether: "Let's Work Together",
     pillars: {
-      fullStack: "Full Stack",
-      aiMl: "AI / ML",
-      webgl: "WebGL",
+      fullStack: "WEBSITES",
+      aiMl: "AI AUTOMATION",
+      webgl: "WEB APPS",
     },
     network: {
       statusLabel: "SYSTEM.STATUS",
@@ -171,10 +163,10 @@ export const en = {
       nodesLabel: "NODES",
     },
     stats: {
-      age: "Years Old",
-      projects: "Projects Built",
-      tech: "Core Technologies",
-      year: "Building & Learning",
+      projects: "PROJECTS SHIPPED",
+      services: "CORE SERVICES",
+      customCode: "CUSTOM CODE",
+      remote: "REMOTE & LOCAL",
     },
     capabilities: {
       eyebrow: "Capabilities",

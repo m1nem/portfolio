@@ -70,9 +70,9 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --acid: #3a7700;
+  --acid: #2f6200;
   --acid-soft: #93e80c;
-  --acid-deep: #2e5f00;
+  --acid-deep: #244a00;
   --acid-fill: #a3ff12;
   --acid-ink: #111318;
   --acid-btn-ring: rgb(17 19 24 / 0.14);
@@ -95,9 +95,9 @@
   --fg: #111318;
   --fg-strong: #2d323b;
   --fg-body: #626873;
-  --fg-muted: #666d79;
-  --fg-subtle: #737a86;
-  --fg-faint: #9299a3;
+  --fg-muted: #5a616c;
+  --fg-subtle: #5f6672;
+  --fg-faint: #646b77;
 
   --line: #111318;
   --tint: #111318;

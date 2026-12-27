@@ -5,10 +5,10 @@ import type { Capability, FeaturedProject, StatItem } from "@/types";
 
 export function getHomeStats(stats: Dictionary["home"]["stats"]): StatItem[] {
   return [
-    { kind: "value", value: 17, label: stats.age },
     { kind: "value", value: 10, suffix: "+", label: stats.projects },
-    { kind: "value", value: 8, suffix: "+", label: stats.tech },
-    { kind: "text", text: "2026", label: stats.year },
+    { kind: "value", value: 3, label: stats.services },
+    { kind: "value", value: 100, suffix: "%", label: stats.customCode },
+    { kind: "text", text: "PL / EN", label: stats.remote },
   ];
 }
 

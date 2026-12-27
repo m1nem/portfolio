@@ -81,8 +81,6 @@ export const pl: Dictionary = {
     hireMe: "Zleć projekt",
     startProject: "Rozpocznij projekt",
     drawerEyebrow: "// Nawigacja",
-    supportAria: "Wesprzyj na Ko-fi",
-    supportLabel: "Wesprzyj na Ko-fi",
   },
   footer: {
     tagline:
@@ -146,25 +144,19 @@ export const pl: Dictionary = {
     },
   },
   home: {
-    supportKofi: "Wesprzyj na Ko-fi",
-    availabilityBadge: "Dostępny na zlecenia",
+    availabilityBadge: "OTWARTY NA ZLECENIA",
+    availabilityQuarter: "Q1 2027",
     buildTag: "BUILD.2026",
     heroPrefix: "Tworzę",
-    rotatingWords: [
-      "narzędzia AI",
-      "aplikacje webowe",
-      "automatyzacje",
-      "nowoczesne UI",
-    ],
+    rotatingWords: ["szybkie strony", "narzędzia AI", "chatboty AI", "automatyzacje"],
     heroDesc:
-      "Młody programista, który lubi przesuwać granice — nowoczesne aplikacje webowe, rozwiązania oparte na AI i interaktywne doświadczenia 3D.",
-    heroDescHighlight: "Rozwijam się w stronę freelance'u i studiów.",
+      "Strony, chatboty AI i aplikacje webowe — szybki kod, który zdobywa klientów i automatyzuje powtarzalną pracę.",
     viewProjects: "Zobacz projekty",
     workTogether: "Współpracujmy",
     pillars: {
-      fullStack: "Full Stack",
-      aiMl: "AI / ML",
-      webgl: "WebGL",
+      fullStack: "STRONY",
+      aiMl: "AI I AUTOMATYZACJE",
+      webgl: "APLIKACJE",
     },
     network: {
       statusLabel: "STATUS.SYSTEMU",
@@ -172,10 +164,10 @@ export const pl: Dictionary = {
       nodesLabel: "WĘZŁY",
     },
     stats: {
-      age: "Lat",
-      projects: "Zbudowanych projektów",
-      tech: "Głównych technologii",
-      year: "Nauka i rozwój",
+      projects: "PROJEKTÓW ONLINE",
+      services: "GŁÓWNE USŁUGI",
+      customCode: "WŁASNY KOD",
+      remote: "ZDALNIE I LOKALNIE",
     },
     capabilities: {
       eyebrow: "Możliwości",

@@ -13,7 +13,6 @@ import { AvailabilityBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { BrandMark } from "@/components/ui/BrandMark";
-import { KofiIcon } from "@/components/ui/KofiIcon";
 
 interface NavbarProps {
   nav: Dictionary["nav"];
@@ -105,16 +104,6 @@ export function Navbar({ nav, common }: NavbarProps) {
 
           <div className="hidden items-center gap-2.5 lg:flex">
             <ThemeToggle variant="segmented" labels={common.theme} />
-            <a
-              href={siteConfig.social.kofi}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={nav.supportAria}
-              title={nav.supportAria}
-              className="inline-flex h-[34px] w-[34px] items-center justify-center border border-line/12 bg-surface-muted text-fg-muted transition-colors duration-200 hover:border-acid/50 hover:bg-acid/[0.06] hover:text-acid"
-            >
-              <KofiIcon size={15} />
-            </a>
             <Link
               href="/contact"
               className="group inline-flex items-center gap-1.5 bg-acid-fill px-3.5 py-2 text-[12px] font-medium text-acid-ink shadow-[inset_0_0_0_1px_var(--acid-btn-ring)] transition-colors duration-200 hover:bg-acidsoft"
@@ -207,23 +196,6 @@ export function Navbar({ nav, common }: NavbarProps) {
 
               <div className="space-y-4">
                 <ThemeToggle variant="labeled" labels={common.theme} />
-                <a
-                  href={siteConfig.social.kofi}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between border hairline bg-surface-muted px-3.5 py-2.5 text-sm text-fg-body transition-colors duration-200 hover:border-acid/50 hover:text-acid"
-                >
-                  <span className="inline-flex items-center gap-2.5">
-                    <KofiIcon size={16} className="text-acid" />
-                    <span>{nav.supportLabel}</span>
-                  </span>
-                  <ArrowUpRight
-                    size={15}
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                    className="text-fg-subtle transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-acid"
-                  />
-                </a>
                 <div className="flex items-center justify-between gap-3 border-t hairline pt-4">
                   <AvailabilityBadge label={common.availableCompact} compact />
                   <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
