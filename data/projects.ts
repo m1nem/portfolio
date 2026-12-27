@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/lib/i18n";
+import type { AuroraRelease } from "@/lib/releases";
 import type { Project, ProjectCategory } from "@/types";
 
 export const PROJECT_CATEGORIES: readonly ("All" | ProjectCategory)[] = [
@@ -10,47 +11,18 @@ export const PROJECT_CATEGORIES: readonly ("All" | ProjectCategory)[] = [
   "Tools",
 ];
 
-export function getProjects(items: Dictionary["projects"]["items"]): Project[] {
+export function getProjects(
+  items: Dictionary["projects"]["items"],
+  release: AuroraRelease,
+): Project[] {
   return [
-    {
-      ...items.aurora,
-      tech: ["Tauri v2", "Rust", "React", "TypeScript"],
-      category: "Desktop",
-      status: "Built",
-      mock: "music",
-      github: "https://github.com/m1nem/aurora-desktop",
-      featured: true,
-    },
-    {
-      ...items.waylandMouseTurbo,
-      tech: ["Python", "GTK4", "evdev", "uinput"],
-      category: "Desktop",
-      status: "Built",
-      mock: "turbo",
-      github: "https://github.com/m1nem/wayland-mouse-turbo",
-    },
-    {
-      ...items.ytplay,
-      tech: ["C", "C99", "mpv", "yt-dlp"],
-      category: "Tools",
-      status: "Built",
-      mock: "ytplay",
-      github: "https://github.com/m1nem/ytplay",
-    },
-    {
-      ...items.sift,
-      tech: ["Python", "Click", "Rich", "Pillow"],
-      category: "Tools",
-      status: "Built",
-      mock: "cli",
-      github: "https://github.com/m1nem/sift",
-    },
     {
       ...items.ecommerce,
       tech: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
       category: "Web",
       status: "Built",
       mock: "ecommerce",
+      group: "business",
       github: "https://github.com/m1nem/modern-ecommerce",
     },
     {
@@ -59,6 +31,7 @@ export function getProjects(items: Dictionary["projects"]["items"]): Project[] {
       category: "Web",
       status: "Built",
       mock: "portfolio",
+      group: "business",
       github: "https://github.com/m1nem/portfolio",
     },
     {
@@ -67,6 +40,7 @@ export function getProjects(items: Dictionary["projects"]["items"]): Project[] {
       category: "Bots",
       status: "Prototype",
       mock: "discord",
+      group: "business",
       github: "https://github.com/m1nem/ModerationBot",
     },
     {
@@ -75,6 +49,7 @@ export function getProjects(items: Dictionary["projects"]["items"]): Project[] {
       category: "Automation",
       status: "Prototype",
       mock: "scraper",
+      group: "business",
       github: "https://github.com/m1nem/DealScraper",
     },
     {
@@ -83,6 +58,56 @@ export function getProjects(items: Dictionary["projects"]["items"]): Project[] {
       category: "Web",
       status: "Coming Soon",
       mock: "kanban",
+      group: "business",
     },
+    {
+      ...items.aurora,
+      tech: ["Tauri v2", "Rust", "React", "TypeScript"],
+      category: "Desktop",
+      status: "Built",
+      mock: "music",
+      github: release.releaseUrl,
+      featured: true,
+      group: "lab",
+    },
+    {
+      ...items.waylandMouseTurbo,
+      tech: ["Python", "GTK4", "evdev", "uinput"],
+      category: "Desktop",
+      status: "Built",
+      mock: "turbo",
+      github: "https://github.com/m1nem/wayland-mouse-turbo",
+      group: "lab",
+    },
+    {
+      ...items.ytplay,
+      tech: ["C", "C99", "mpv", "yt-dlp"],
+      category: "Tools",
+      status: "Built",
+      mock: "ytplay",
+      github: "https://github.com/m1nem/ytplay",
+      group: "lab",
+    },
+    {
+      ...items.sift,
+      tech: ["Python", "Click", "Rich", "Pillow"],
+      category: "Tools",
+      status: "Built",
+      mock: "cli",
+      github: "https://github.com/m1nem/sift",
+      group: "lab",
+    },
+  ];
+}
+
+export function getProjectCategories(
+  projects: Project[],
+): readonly ("All" | ProjectCategory)[] {
+  const present = new Set(projects.map((project) => project.category));
+  return [
+    "All",
+    ...PROJECT_CATEGORIES.filter(
+      (category): category is ProjectCategory => category !== "All" && present.has(category),
+    ),
   ];
 }

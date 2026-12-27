@@ -47,6 +47,11 @@ export default async function ServicesPage() {
             </Reveal>
           ))}
         </div>
+        <Reveal delay={0.15} className="mt-6">
+          <p className="border hairline bg-surface px-5 py-4 text-sm leading-relaxed text-fg-body">
+            {services.reassurance}
+          </p>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">

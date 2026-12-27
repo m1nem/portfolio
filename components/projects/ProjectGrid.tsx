@@ -25,9 +25,19 @@ interface ProjectGridProps {
   >;
   mockups: Dictionary["mockups"];
   locale: Locale;
+  auroraVersion: string;
+  gridId: string;
 }
 
-export function ProjectGrid({ projects, categories, copy, mockups, locale }: ProjectGridProps) {
+export function ProjectGrid({
+  projects,
+  categories,
+  copy,
+  mockups,
+  locale,
+  auroraVersion,
+  gridId,
+}: ProjectGridProps) {
   const [active, setActive] = useState<"All" | ProjectCategory>("All");
   const reduce = useReducedMotion() ?? false;
 
@@ -53,7 +63,7 @@ export function ProjectGrid({ projects, categories, copy, mockups, locale }: Pro
               >
                 {selected && (
                   <motion.span
-                    layoutId="project-filter"
+                    layoutId={`project-filter-${gridId}`}
                     transition={
                       reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }
                     }
@@ -95,7 +105,12 @@ export function ProjectGrid({ projects, categories, copy, mockups, locale }: Pro
                 project.featured ? "border-acid/30" : "hairline",
               )}
             >
-              <Mockup kind={project.mock} labels={mockups} locale={locale} />
+              <Mockup
+                kind={project.mock}
+                labels={mockups}
+                locale={locale}
+                auroraVersion={auroraVersion}
+              />
 
               <div className="mt-5 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">

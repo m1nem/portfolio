@@ -30,17 +30,17 @@ export const en = {
     services: {
       title: "Services",
       description:
-        "Transparent pricing for landing pages, multi-page websites, full-stack apps, Discord bots, data scrapers and PC builds.",
+        "Transparent starting prices for business websites, automations and AI chatbots, scrapers and custom web apps.",
     },
     projects: {
       title: "Projects",
       description:
-        "A showcase of m1nem's projects — web apps, Discord bots, automation tools and more. Real builds, prototypes and experiments.",
+        "Client-ready business solutions plus open-source lab projects — web apps, e-commerce, automation, desktop tools and experiments.",
     },
     contact: {
       title: "Contact",
       description:
-        "Get in touch with m1nem — websites, Discord bots, data scrapers and PC builds. Responses within 24 hours.",
+        "Get in touch with m1nem — business websites, automation, AI chatbots, scrapers and custom web apps. Responses within 24 hours.",
     },
   },
   common: {
@@ -91,10 +91,9 @@ export const en = {
     servicesTitle: "Services",
     servicesAria: "Footer services",
     services: {
-      web: "Web Development",
-      discord: "Discord Bots",
-      scraping: "Data Scraping",
-      pc: "PC Builds",
+      web: "Business Websites",
+      automation: "Automation & AI",
+      apps: "Custom Web Apps",
     },
     socialLabels: {
       github: "GitHub",
@@ -225,9 +224,9 @@ export const en = {
       items: {
         aurora: {
           title: "Aurora Desktop",
-          desc: "Flagship cross-platform music player with a Rust backend, Tauri v2 shell and React interface — shipped through v1.4.0 with playlists, queues and audio controls.",
+          desc: "Flagship cross-platform music player with a Rust backend, Tauri v2 shell and React interface — latest releases include playlists, queues and audio controls.",
           stats: [
-            { v: "v1.4.0", l: "Latest" },
+            { v: "Latest", l: "Latest" },
             { v: "Tauri v2", l: "Framework" },
             { v: "Rust", l: "Backend" },
           ],
@@ -402,44 +401,30 @@ export const en = {
     desc: "High-quality digital solutions tailored to your needs. Every project includes clean code, responsive design, and direct communication.",
     premium: "Premium",
     requestThis: "Request this",
+    reassurance:
+      "Built with fast custom code — not a heavy template. Want to edit content yourself? I'll include a simple editing panel or an ongoing maintenance option.",
     projectTypes: {
-      Website: "Website",
-      "Complex Website / API": "Complex Website / API",
-      "Discord Bot": "Discord Bot",
-      "Data Scraper": "Data Scraper",
-      "PC Parts": "PC Parts",
+      "Business Website": "Business Website",
+      "Automation / AI Chatbot": "Automation / AI Chatbot",
+      "Custom Web App": "Custom Web App",
+      "Interactive HTML5": "Interactive HTML5",
       Other: "Other",
     } satisfies Record<ProjectType, string>,
     items: {
-      landing: {
-        title: "Landing Websites",
-        desc: "Single-page websites with modern design",
-        includes: ["Responsive Design", "SEO Basics", "Fast Delivery"],
+      websites: {
+        title: "Business Websites & Landing Pages",
+        desc: "Fast, mobile-first sites built to turn visitors into enquiries and customers.",
+        includes: ["Custom design", "SEO basics", "Contact & lead capture"],
       },
-      multipage: {
-        title: "Multi-page Websites",
-        desc: "Complete websites with multiple sections",
-        includes: ["Multiple Routes", "Contact Form", "Animations"],
+      automations: {
+        title: "Automations, AI Chatbots & Scrapers",
+        desc: "Save time with AI chat assistants, scheduled scrapers and workflow automation.",
+        includes: ["AI chatbot / Discord bot", "Scrapers & dashboards", "Scheduled runs & integrations"],
       },
-      fullstack: {
-        title: "Complex Websites + API",
-        desc: "Advanced features and integrations",
-        includes: ["Full-Stack Dev", "Database Setup", "Auth & Payments"],
-      },
-      discord: {
-        title: "Discord Bots",
-        desc: "Custom bots for your Discord server",
-        includes: ["Moderation", "Custom Commands", "Hosting Setup"],
-      },
-      scraper: {
-        title: "Data Scrapers",
-        desc: "Automated data collection scripts",
-        includes: ["Proxy Rotation", "CSV/JSON Export", "Scheduled Runs"],
-      },
-      pc: {
-        title: "PC Parts Picking",
-        desc: "Custom PC build recommendations",
-        includes: ["Budget Optimized", "Performance Focused", "Compatibility"],
+      webapps: {
+        title: "Custom Web Apps / Interactive HTML5",
+        desc: "Tailored dashboards, e-commerce flows and interactive HTML5 experiences.",
+        includes: ["Full-stack features", "Auth, payments & database", "Motion & interactive UI"],
       },
     },
     included: {
@@ -472,9 +457,9 @@ export const en = {
     },
   },
   projects: {
-    eyebrow: "Featured Projects",
-    title: "A Showcase of Latest Work",
-    desc: "Spanning desktop apps, CLI tools, web builds, Discord bots and automation — from flagship releases to active prototypes.",
+    eyebrow: "Projects",
+    title: "Work & Experiments",
+    desc: "Client-ready business solutions first, then open-source lab tools and experiments.",
     filterAria: "Filter projects by category",
     featuredLabel: "Flagship",
     sourceCode: "GitHub",
@@ -497,10 +482,22 @@ export const en = {
       "In Development": "In Development",
       "Coming Soon": "Coming Soon",
     } satisfies Record<ProjectStatus, string>,
+    groups: {
+      business: {
+        eyebrow: "Client Solutions",
+        title: "Business & Client Solutions",
+        desc: "Web apps, e-commerce, AI automation and scrapers — each framed as problem, solution and result.",
+      },
+      lab: {
+        eyebrow: "Lab & Open Source",
+        title: "Lab / Open Source",
+        desc: "AuroraMP, CLI and system tools, Wayland utilities and games/experiments built in the open.",
+      },
+    },
     items: {
       aurora: {
         title: "Aurora Desktop",
-        desc: "Flagship desktop music player built with a Rust backend, Tauri v2, React and TypeScript. Released as v1.4.0 with playlists, queue management and audio controls.",
+        desc: "Flagship desktop music player built with a Rust backend, Tauri v2, React and TypeScript. Latest release includes playlists, queue management and audio controls.",
       },
       waylandMouseTurbo: {
         title: "Wayland Mouse Turbo",
@@ -516,23 +513,23 @@ export const en = {
       },
       ecommerce: {
         title: "Modern E-commerce Platform",
-        desc: "Built full-stack e-commerce platform with product management, Stripe integration, cart flows and an admin dashboard.",
+        desc: "Problem: manual storefront and order handling. Solution: full-stack shop with Stripe checkout, product management and an admin dashboard. Result: a self-serve storefront ready for customers.",
       },
       portfolio: {
         title: "Developer Portfolio",
-        desc: "This portfolio — built with Next.js App Router, TypeScript, Tailwind CSS and Motion.",
+        desc: "Problem: generic templates hide real engineering work. Solution: a fast Next.js portfolio with clear case studies and a contact flow. Result: a credible client-facing presence.",
       },
       modbot: {
         title: "Discord Moderation Bot",
-        desc: "Prototype Discord bot with custom moderation commands, automated filters and PostgreSQL storage. Still in active development.",
+        desc: "Problem: manual Discord moderation does not scale. Solution: custom moderation commands, automated filters and PostgreSQL storage. Result: a working prototype ready for server-specific rules.",
       },
       webhook: {
         title: "DealScraper Webhook",
-        desc: "Prototype scraper using FastAPI and Playwright to deliver parsed payloads via Discord webhooks. Compatibility varies by target site.",
+        desc: "Problem: scattered deal data is hard to track. Solution: FastAPI and Playwright scraper delivering parsed payloads via Discord webhooks. Result: automated alerts, with compatibility varying by target site.",
       },
       taskflow: {
         title: "TaskFlow Manager",
-        desc: "Planned task management app with drag-and-drop boards and collaboration features. Development has not started yet.",
+        desc: "Problem: teams need a simple shared task board. Solution: planned drag-and-drop task manager with collaboration features. Result: in planning — open for early scoping conversations.",
       },
     },
   },
@@ -552,7 +549,7 @@ export const en = {
     recordsParsed: "[data] 48 records parsed",
     payloadDelivered: "[hook] payload delivered ▸ discord",
     running: "running",
-    chromeMusic: "aurora-desktop · v1.4.0",
+    chromeMusic: "aurora-desktop",
     chromeTurbo: "wayland-mouse-turbo · gtk4",
     turboActive: "evdev grab · uinput",
     turboTrigger: "Trigger",
@@ -572,7 +569,8 @@ export const en = {
   contact: {
     eyebrow: "Get In Touch",
     title: "Let's Work Together",
-    desc: "Have a project in mind? I'm here to help bring your ideas to life. Whether you need a website, Discord bot, or data scraper — let's talk!",
+    desc: "Have a project in mind? Whether you need a business website, automation, AI chatbot, scraper or custom web app — let's talk!",
+    bookingCta: "Book a call",
     info: {
       email: "Email",
       discord: "Discord",
@@ -619,7 +617,8 @@ export const en = {
     card: {
       online: "Online",
       title: "Quick Response",
-      desc: "I usually aim to reply within 24 hours. Whether you need a website, Discord bot, or data scraper, I'm here to help bring your ideas to life.",
+      desc: "I usually aim to reply within 24 hours. Whether you need a website, automation, or custom web app, I'm here to help bring your ideas to life.",
+      ownerLabel: "Owner",
       timezoneLabel: "Timezone",
       timezoneValue: "Flexible / Remote",
       availabilityLabel: "Availability",

@@ -81,11 +81,14 @@ export type ProjectStatus = "Built" | "Prototype" | "In Development" | "Coming S
 
 export type ProjectCategory = "Web" | "Bots" | "Automation" | "Desktop" | "Tools";
 
+export type ProjectGroup = "business" | "lab";
+
 export interface Project {
   title: string;
   desc: string;
   tech: string[];
   category: ProjectCategory;
+  group: ProjectGroup;
   status: ProjectStatus;
   mock: MockKind;
   github?: string;

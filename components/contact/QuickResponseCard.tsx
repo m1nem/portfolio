@@ -12,6 +12,28 @@ export function QuickResponseCard({ copy }: { copy: Dictionary["contact"]["card"
 
   return (
     <aside className="flex flex-col gap-5">
+      {(siteConfig.owner.name || siteConfig.owner.photoUrl) && (
+        <div className="flex items-center gap-4 border hairline bg-surface p-5 shadow-card">
+          {siteConfig.owner.photoUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={siteConfig.owner.photoUrl}
+              alt={siteConfig.owner.name || "Owner"}
+              className="h-14 w-14 shrink-0 border hairline object-cover"
+            />
+          )}
+          {siteConfig.owner.name && (
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-fg-subtle">
+                {copy.ownerLabel}
+              </div>
+              <div className="mt-1 font-display text-base font-semibold text-fg">
+                {siteConfig.owner.name}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
       <div className="border hairline bg-surface p-6 shadow-card sm:p-7">
         <div className="inline-flex items-center gap-2 border border-acid/25 bg-acid/[0.06] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-acid">
           <StatusDot />

@@ -68,6 +68,19 @@ export default async function ContactPage({
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-32">
+        {siteConfig.bookingUrl && (
+          <div className="pb-6">
+            <a
+              href={siteConfig.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center border border-acid/40 bg-acid/[0.08] px-5 py-2.5 text-sm font-medium text-acid transition-colors hover:bg-acid/[0.14]"
+            >
+              {contact.bookingCta}
+            </a>
+          </div>
+        )}
+
         <div className="grid gap-4 pb-10 sm:grid-cols-3">
           {infoItems.map((item, i) => {
             const Icon = item.icon;

@@ -1,5 +1,6 @@
 import { Bot, Box, Code2, Cpu, Database, Palette } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
+import type { AuroraRelease } from "@/lib/releases";
 import type { Capability, FeaturedProject, StatItem } from "@/types";
 
 export function getHomeStats(stats: Dictionary["home"]["stats"]): StatItem[] {
@@ -54,15 +55,20 @@ export function getCapabilities(items: Dictionary["home"]["capabilities"]["items
 
 export function getFeaturedProjects(
   items: Dictionary["home"]["featured"]["items"],
+  release: AuroraRelease,
 ): FeaturedProject[] {
   return [
     {
       n: "01",
       ...items.aurora,
+      stats: [
+        { v: `v${release.version}`, l: items.aurora.stats[0]?.l ?? "Latest" },
+        ...items.aurora.stats.slice(1),
+      ],
       tech: ["Tauri v2", "Rust", "React", "TypeScript"],
       mock: "music",
       flip: false,
-      github: "https://github.com/m1nem/aurora-desktop",
+      github: release.releaseUrl,
     },
     {
       n: "02",

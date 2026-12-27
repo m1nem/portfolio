@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SITE_HOST } from "@/lib/config";
 import { pluralize, type Dictionary, type Locale } from "@/lib/i18n";
+import { FALLBACK_AURORA_VERSION } from "@/lib/releases";
 import { cn } from "@/lib/utils";
 import type { MockKind } from "@/types";
 
@@ -8,6 +9,7 @@ interface MockupProps {
   kind: MockKind;
   labels: Dictionary["mockups"];
   locale?: Locale;
+  auroraVersion?: string;
 }
 
 function ChromeFrame({ title, children }: { title: string; children: ReactNode }) {
@@ -84,11 +86,16 @@ function MiniCard({
   );
 }
 
-export function Mockup({ kind, labels, locale = "en" }: MockupProps) {
+export function Mockup({
+  kind,
+  labels,
+  locale = "en",
+  auroraVersion = FALLBACK_AURORA_VERSION,
+}: MockupProps) {
   switch (kind) {
     case "music":
       return (
-        <ChromeFrame title={labels.chromeMusic}>
+        <ChromeFrame title={`${labels.chromeMusic} · v${auroraVersion}`}>
           <div className="flex flex-1 flex-col justify-between gap-3">
             <div className="flex items-center gap-3">
               <div
@@ -103,7 +110,7 @@ export function Mockup({ kind, labels, locale = "en" }: MockupProps) {
                 <div className="h-1.5 w-1/2 bg-line/20" />
               </div>
               <span className="shrink-0 border border-acid/30 bg-acid/[0.08] px-1.5 py-0.5 font-mono text-[8px] text-acid">
-                v1.4.0
+                v{auroraVersion}
               </span>
             </div>
             <div className="space-y-2 border hairline bg-surface-panel/80 p-2.5">

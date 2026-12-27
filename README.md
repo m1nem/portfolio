@@ -22,7 +22,7 @@
   </p>
 
   <p>
-    <a href="https://m1nem.vercel.app">
+    <a href="https://m1nem.dev">
       <img src="https://img.shields.io/badge/Live_Demo-Visit_Site-a3e635?style=for-the-badge&logo=vercel&logoColor=111111" alt="Live Demo" />
     </a>
     <a href="https://ko-fi.com/m1nem">

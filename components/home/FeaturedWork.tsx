@@ -16,9 +16,10 @@ interface FeaturedWorkProps {
   >;
   mockups: Dictionary["mockups"];
   projects: FeaturedProject[];
+  auroraVersion: string;
 }
 
-export function FeaturedWork({ copy, mockups, projects }: FeaturedWorkProps) {
+export function FeaturedWork({ copy, mockups, projects, auroraVersion }: FeaturedWorkProps) {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <SectionHeader
@@ -37,7 +38,7 @@ export function FeaturedWork({ copy, mockups, projects }: FeaturedWorkProps) {
           <Reveal key={project.n} delay={i * 0.06}>
             <article className="group grid items-center gap-8 border hairline bg-surface p-5 shadow-card transition-colors duration-300 hover:border-acid/25 sm:p-8 lg:grid-cols-12 lg:gap-10">
               <div className={cn("lg:col-span-6", project.flip && "lg:order-2")}>
-                <Mockup kind={project.mock} labels={mockups} />
+                <Mockup kind={project.mock} labels={mockups} auroraVersion={auroraVersion} />
               </div>
 
               <div className={cn("flex flex-col justify-between gap-6 lg:col-span-6", project.flip && "lg:order-1")}>

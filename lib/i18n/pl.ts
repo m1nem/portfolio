@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/en";
+import type { ProjectStatus, ProjectType } from "@/types";
 
 export const pl: Dictionary = {
   meta: {
@@ -30,17 +31,17 @@ export const pl: Dictionary = {
     services: {
       title: "Usługi",
       description:
-        "Przejrzyste ceny za strony landing page, witryny wielostronicowe, aplikacje full-stack, boty Discord, scrapery danych i dobór części do PC.",
+        "Przejrzyste ceny od za strony biznesowe, automatyzacje i chatboty AI, scrapery oraz dedykowane aplikacje webowe.",
     },
     projects: {
       title: "Projekty",
       description:
-        "Przegląd projektów m1nem — aplikacje webowe, boty Discord, narzędzia do automatyzacji i inne. Gotowe realizacje, prototypy i eksperymenty.",
+        "Rozwiązania biznesowe gotowe dla klientów oraz projekty open source — aplikacje webowe, e-commerce, automatyzacje, narzędzia desktopowe i eksperymenty.",
     },
     contact: {
       title: "Kontakt",
       description:
-        "Skontaktuj się z m1nem — strony internetowe, boty Discord, scrapery danych i zestawy PC. Odpowiedź w ciągu 24 godzin.",
+        "Skontaktuj się z m1nem — strony biznesowe, automatyzacje, chatboty AI, scrapery i dedykowane aplikacje webowe. Odpowiedź w ciągu 24 godzin.",
     },
   },
   common: {
@@ -91,10 +92,9 @@ export const pl: Dictionary = {
     servicesTitle: "Usługi",
     servicesAria: "Usługi w stopce",
     services: {
-      web: "Strony internetowe",
-      discord: "Boty Discord",
-      scraping: "Scraping danych",
-      pc: "Składanie PC",
+      web: "Strony biznesowe",
+      automation: "Automatyzacje i AI",
+      apps: "Aplikacje webowe",
     },
     socialLabels: {
       github: "GitHub",
@@ -225,9 +225,9 @@ export const pl: Dictionary = {
       items: {
         aurora: {
           title: "Aurora Desktop",
-          desc: "Flagowy, wieloplatformowy odtwarzacz muzyki z backendem w Rust, Tauri v2 i interfejsem w React — wydanie v1.4.0 z playlistami, kolejką i sterowaniem audio.",
+          desc: "Flagowy, wieloplatformowy odtwarzacz muzyki z backendem w Rust, Tauri v2 i interfejsem w React — najnowsze wydanie zawiera playlisty, kolejkę i sterowanie audio.",
           stats: [
-            { v: "v1.4.0", l: "Wydanie" },
+            { v: "Najnowsze", l: "Wydanie" },
             { v: "Tauri v2", l: "Framework" },
             { v: "Rust", l: "Backend" },
           ],
@@ -402,44 +402,30 @@ export const pl: Dictionary = {
     desc: "Dopasowane rozwiązania cyfrowe na miarę potrzeb. Każdy projekt obejmuje czysty kod, responsywny design i bezpośredni kontakt.",
     premium: "Premium",
     requestThis: "Zamów",
+    reassurance:
+      "Szybki kod pisany na miarę — bez ciężkiego szablonu. Chcesz sam edytować treści? Zapewnię prosty panel edycji lub stałą opcję utrzymania.",
     projectTypes: {
-      Website: "Strona internetowa",
-      "Complex Website / API": "Rozbudowana strona / API",
-      "Discord Bot": "Bot Discord",
-      "Data Scraper": "Scraper danych",
-      "PC Parts": "Dobór części do PC",
+      "Business Website": "Strona biznesowa",
+      "Automation / AI Chatbot": "Automatyzacja / chatbot AI",
+      "Custom Web App": "Dedykowana aplikacja webowa",
+      "Interactive HTML5": "Interaktywny HTML5",
       Other: "Inne",
-    },
+    } satisfies Record<ProjectType, string>,
     items: {
-      landing: {
-        title: "Strona Landing Page",
-        desc: "Nowoczesna strona jednostronicowa",
-        includes: ["Responsywny design", "Podstawy SEO", "Szybka realizacja"],
+      websites: {
+        title: "Strony biznesowe i landing page",
+        desc: "Szybkie, mobilne strony zaprojektowane tak, by zamieniać odwiedzających w klientów.",
+        includes: ["Indywidualny design", "Podstawy SEO", "Formularz i zbieranie leadów"],
       },
-      multipage: {
-        title: "Strona wielostronicowa",
-        desc: "Kompletna witryna z wieloma sekcjami",
-        includes: ["Wiele podstron", "Formularz kontaktowy", "Animacje"],
+      automations: {
+        title: "Automatyzacje, chatboty AI i scrapery",
+        desc: "Oszczędzaj czas dzięki asystentom AI, cyklicznym scraperom i automatyzacji procesów.",
+        includes: ["Chatbot AI / bot Discord", "Scrapery i dashboardy", "Harmonogram i integracje"],
       },
-      fullstack: {
-        title: "Rozbudowana strona + API",
-        desc: "Zaawansowane funkcje i integracje",
-        includes: ["Development Full-Stack", "Konfiguracja bazy", "Logowanie i płatności"],
-      },
-      discord: {
-        title: "Boty Discord",
-        desc: "Dedykowane boty na Twój serwer",
-        includes: ["Moderacja", "Własne komendy", "Pomoc z hostingiem"],
-      },
-      scraper: {
-        title: "Scrapery danych",
-        desc: "Automatyczne skrypty do zbierania danych",
-        includes: ["Rotacja proxy", "Eksport CSV/JSON", "Cykliczne uruchamianie"],
-      },
-      pc: {
-        title: "Dobór części do PC",
-        desc: "Indywidualna konfiguracja komputera",
-        includes: ["Pod budżet", "Pod wydajność", "Pełna kompatybilność"],
+      webapps: {
+        title: "Dedykowane aplikacje webowe / interaktywny HTML5",
+        desc: "Dopasowane dashboardy, przepływy e-commerce i interaktywne doświadczenia HTML5.",
+        includes: ["Funkcje full-stack", "Logowanie, płatności i baza", "Ruch i interaktywny UI"],
       },
     },
     included: {
@@ -472,9 +458,9 @@ export const pl: Dictionary = {
     },
   },
   projects: {
-    eyebrow: "Wybrane projekty",
-    title: "Przegląd ostatnich prac",
-    desc: "Od aplikacji desktopowych i narzędzi CLI po web, boty Discord i automatyzacje — od flagowych wydań po aktywne prototypy.",
+    eyebrow: "Projekty",
+    title: "Realizacje i eksperymenty",
+    desc: "Najpierw rozwiązania biznesowe gotowe dla klientów, niżej narzędzia open source i eksperymenty z labu.",
     filterAria: "Filtruj projekty według kategorii",
     featuredLabel: "Flagowy",
     sourceCode: "GitHub",
@@ -496,11 +482,23 @@ export const pl: Dictionary = {
       Prototype: "Prototyp",
       "In Development": "W budowie",
       "Coming Soon": "Wkrótce",
+    } satisfies Record<ProjectStatus, string>,
+    groups: {
+      business: {
+        eyebrow: "Rozwiązania dla klientów",
+        title: "Biznes i rozwiązania dla klientów",
+        desc: "Aplikacje webowe, e-commerce, automatyzacje AI i scrapery — każdy opisany jako problem, rozwiązanie i efekt.",
+      },
+      lab: {
+        eyebrow: "Lab i open source",
+        title: "Lab / Open Source",
+        desc: "AuroraMP, narzędzia CLI i systemowe, utilitki Wayland oraz gry i eksperymenty tworzone jawnie.",
+      },
     },
     items: {
       aurora: {
         title: "Aurora Desktop",
-        desc: "Flagowy desktopowy odtwarzacz muzyki oparty na backendzie w Rust, Tauri v2, React i TypeScript. Wydanie v1.4.0 z playlistami, kolejką i sterowaniem audio.",
+        desc: "Flagowy desktopowy odtwarzacz muzyki oparty na backendzie w Rust, Tauri v2, React i TypeScript. Najnowsze wydanie zawiera playlisty, kolejkę i sterowanie audio.",
       },
       waylandMouseTurbo: {
         title: "Wayland Mouse Turbo",
@@ -516,23 +514,23 @@ export const pl: Dictionary = {
       },
       ecommerce: {
         title: "Nowoczesna platforma E-commerce",
-        desc: "Gotowy sklep full-stack z zarządzaniem produktami, integracją Stripe, koszykiem i panelem administratora.",
+        desc: "Problem: ręczna obsługa sklepu i zamówień. Rozwiązanie: sklep full-stack z płatnościami Stripe, zarządzaniem produktami i panelem admina. Efekt: samoobsługowy sklep gotowy na klientów.",
       },
       portfolio: {
         title: "Portfolio programisty",
-        desc: "To właśnie portfolio — zbudowane w Next.js App Router, TypeScript, Tailwind CSS i Motion.",
+        desc: "Problem: szablony nie pokazują realnej pracy inżynierskiej. Rozwiązanie: szybkie portfolio Next.js z konkretnymi case studies i kontaktem. Efekt: wiarygodna obecność dla klientów.",
       },
       modbot: {
         title: "Bot moderacyjny Discord",
-        desc: "Prototyp bota Discord z własnymi komendami moderacji, filtrami i zapisem w PostgreSQL. Projekt jest jeszcze w trakcie rozwoju.",
+        desc: "Problem: ręczna moderacja Discorda nie skaluje się. Rozwiązanie: własne komendy moderacji, automatyczne filtry i zapis w PostgreSQL. Efekt: działający prototyp gotowy pod zasady serwera.",
       },
       webhook: {
         title: "DealScraper Webhook",
-        desc: "Prototyp scrapera w FastAPI i Playwright wysyłającego dane na Discorda przez webhooki. Nie każda strona jest jeszcze obsługiwana.",
+        desc: "Problem: rozproszone okazje trudno śledzić. Rozwiązanie: scraper FastAPI i Playwright wysyłający dane na Discorda przez webhooki. Efekt: automatyczne alerty, zależne od obsługiwanej strony.",
       },
       taskflow: {
         title: "TaskFlow Manager",
-        desc: "Planowana aplikacja do zarządzania zadaniami z tablicami drag-and-drop i funkcjami zespołowymi. Prace nie zostały jeszcze rozpoczęte.",
+        desc: "Problem: zespoły potrzebują prostej wspólnej tablicy zadań. Rozwiązanie: planowany menedżer zadań drag-and-drop i współpracą. Efekt: faza planowania — otwarty na wczesne ustalenie zakresu.",
       },
     },
   },
@@ -552,7 +550,7 @@ export const pl: Dictionary = {
     recordsParsed: "[dane] przetworzono 48 rekordów",
     payloadDelivered: "[hook] wysłano dane ▸ discord",
     running: "działa",
-    chromeMusic: "aurora-desktop · v1.4.0",
+    chromeMusic: "aurora-desktop",
     chromeTurbo: "wayland-mouse-turbo · gtk4",
     turboActive: "evdev grab · uinput",
     turboTrigger: "Przycisk",
@@ -572,7 +570,8 @@ export const pl: Dictionary = {
   contact: {
     eyebrow: "Skontaktuj się",
     title: "Współpracujmy",
-    desc: "Masz pomysł na projekt? Pomogę Ci go zrealizować — niezależnie od tego, czy potrzebujesz strony, bota Discord czy scrapera danych.",
+    desc: "Masz pomysł na projekt? Niezależnie od tego, czy potrzebujesz strony biznesowej, automatyzacji, chatbota AI, scrapera czy aplikacji webowej — napisz.",
+    bookingCta: "Zarezerwuj rozmowę",
     info: {
       email: "E-mail",
       discord: "Discord",
@@ -619,7 +618,8 @@ export const pl: Dictionary = {
     card: {
       online: "Online",
       title: "Szybka odpowiedź",
-      desc: "Zazwyczaj odpisuję w ciągu 24 godzin. Niezależnie od tego, czy potrzebujesz strony, bota Discord czy scrapera danych — chętnie pomogę.",
+      desc: "Zazwyczaj odpisuję w ciągu 24 godzin. Niezależnie od tego, czy potrzebujesz strony, automatyzacji czy aplikacji webowej — chętnie pomogę.",
+      ownerLabel: "Właściciel",
       timezoneLabel: "Strefa czasowa",
       timezoneValue: "Elastyczna / zdalnie",
       availabilityLabel: "Dostępność",

@@ -21,8 +21,7 @@ export function getNavLinks(nav: Pick<Dictionary["nav"], "items">) {
 export type FooterServiceKey = keyof Dictionary["footer"]["services"];
 
 export const FOOTER_SERVICE_LINKS: readonly { key: FooterServiceKey; href: string }[] = [
-  { key: "web", href: "/contact?type=Website" },
-  { key: "discord", href: "/contact?type=Discord%20Bot" },
-  { key: "scraping", href: "/contact?type=Data%20Scraper" },
-  { key: "pc", href: "/contact?type=PC%20Parts" },
+  { key: "web", href: "/contact?type=Business%20Website" },
+  { key: "automation", href: "/contact?type=Automation%20%2F%20AI%20Chatbot" },
+  { key: "apps", href: "/contact?type=Custom%20Web%20App" },
 ];
