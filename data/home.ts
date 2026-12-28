@@ -73,7 +73,7 @@ export function getFeaturedProjects(
     {
       n: "02",
       ...items.ecommerce,
-      tech: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
+      tech: ["Rust", "SQLite", "tiny_http", "Vanilla JS"],
       mock: "ecommerce",
       flip: true,
       github: "https://github.com/m1nem/modern-ecommerce",

@@ -18,7 +18,7 @@ export function getProjects(
   return [
     {
       ...items.ecommerce,
-      tech: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
+      tech: ["Rust", "SQLite", "tiny_http", "Vanilla JS"],
       category: "Web",
       status: "Built",
       mock: "ecommerce",
@@ -36,9 +36,9 @@ export function getProjects(
     },
     {
       ...items.modbot,
-      tech: ["Python", "discord.py", "PostgreSQL"],
+      tech: ["Rust", "Serenity 0.12.5", "SQLite", "Slint GUI"],
       category: "Bots",
-      status: "Prototype",
+      status: "Built",
       mock: "discord",
       group: "business",
       github: "https://github.com/m1nem/ModerationBot",
@@ -54,11 +54,12 @@ export function getProjects(
     },
     {
       ...items.taskflow,
-      tech: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+      tech: ["Next.js 16", "TypeScript", "Tailwind CSS", "PostgreSQL"],
       category: "Web",
-      status: "Coming Soon",
+      status: "Built",
       mock: "kanban",
       group: "business",
+      github: "https://github.com/m1nem/task-app",
     },
     {
       ...items.aurora,

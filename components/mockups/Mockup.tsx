@@ -208,18 +208,65 @@ export function Mockup({
       );
     }
 
-    case "ecommerce":
+    case "ecommerce": {
+      const prices = ["$49", "$29", "$64", "$39"];
       return (
         <ChromeFrame title={labels.chromeEcommerce}>
-          <div className="grid grid-cols-2 gap-2">
-            <MiniCard label={labels.revenueDemo} value="$12,480" accent />
-            <MiniCard label={labels.ordersDemo} value="318" />
-          </div>
-          <div className="mt-2.5 flex flex-1 flex-col justify-end border hairline bg-surface-panel/75 p-2.5">
-            <Bars heights={[38, 52, 46, 68, 60, 78, 72, 92]} className="h-14" />
+          <div className="flex flex-1 flex-col gap-2">
+            <div className="flex items-center justify-between gap-2 border hairline bg-surface-panel/85 px-2.5 py-1.5">
+              <span className="font-display text-[9px] font-semibold uppercase tracking-[0.14em] text-fg">
+                MODERN<span className="text-acid">.</span>
+              </span>
+              <div className="flex items-center gap-1 font-mono text-[7px] uppercase tracking-[0.08em]">
+                <span className="border hairline px-1.5 py-0.5 text-fg-subtle">
+                  {labels.storeTheme}
+                </span>
+                <span className="border hairline px-1.5 py-0.5 text-fg-subtle">
+                  {labels.storeLang}
+                </span>
+                <span className="border border-acid/40 bg-acid/[0.08] px-1.5 py-0.5 text-acid">
+                  {labels.storeCart}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em]">
+              <span className="text-fg-muted">{labels.storeProducts}</span>
+              <span className="text-acid">{labels.storeSale}</span>
+            </div>
+
+            <div className="grid min-h-0 flex-1 grid-cols-4 gap-1.5">
+              {prices.map((price, i) => (
+                <div
+                  key={price}
+                  className="flex min-h-0 flex-col border hairline bg-surface-panel/75 p-1.5"
+                >
+                  <div
+                    className="min-h-0 flex-1 border border-acid/20"
+                    style={{
+                      background:
+                        i % 2 === 0
+                          ? "linear-gradient(135deg, var(--mockup-grad-a), var(--mockup-grad-c))"
+                          : "linear-gradient(135deg, var(--mockup-grad-b), var(--mockup-grad-a))",
+                    }}
+                  />
+                  <div className="mt-1.5 h-1.5 w-4/5 bg-fg/60" />
+                  <div className="mt-1 flex items-center justify-between gap-1">
+                    <span className="h-1 w-1/3 bg-line/20" />
+                    <span className="font-mono text-[7px] font-semibold text-acid">{price}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between border-t hairline pt-1.5 font-mono text-[7px] uppercase tracking-[0.1em] text-fg-subtle">
+              <span>Rust · SQLite · PBKDF2</span>
+              <span className="text-fg-muted">{labels.storeAdmin}</span>
+            </div>
           </div>
         </ChromeFrame>
       );
+    }
 
     case "portfolio":
       return (
@@ -248,31 +295,47 @@ export function Mockup({
 
     case "discord": {
       const entries = [
-        { tag: "MOD", color: "var(--acid)", text: "spam filter · #general" },
-        { tag: "LOG", color: "var(--mockup-log-cyan)", text: "warn @user_42 · caps" },
-        { tag: "ACT", color: "var(--mockup-log-violet)", text: "timeout 10m · auto" },
+        { tag: "BAN", color: "var(--danger-fg)", text: labels.modBan },
+        { tag: "WARN", color: "var(--acid)", text: labels.modWarn },
+        { tag: "PURGE", color: "var(--mockup-log-cyan)", text: labels.modPurge },
       ];
       return (
         <ChromeFrame title={labels.chromeDiscord}>
-          <div className="flex items-center justify-between border hairline bg-surface-panel/85 px-2.5 py-1.5 font-mono text-[9px]">
-            <span className="flex items-center gap-1.5 text-acid">
-              <span className="h-1.5 w-1.5 rounded-full bg-acid" />
-              {labels.autoModActive}
-            </span>
-            <span className="text-fg-subtle">{labels.log}</span>
-          </div>
-          <div className="mt-2.5 flex-1 space-y-1.5 font-mono text-[9px]">
-            {entries.map((entry) => (
-              <div
-                key={entry.text}
-                className="flex items-center gap-2 border hairline bg-surface-panel/75 px-2.5 py-1.5"
-              >
-                <span className="font-semibold" style={{ color: entry.color }}>
-                  [{entry.tag}]
+          <div className="flex flex-1 flex-col gap-2 font-mono text-[8px]">
+            <div className="flex items-center justify-between border hairline bg-surface-panel/85 px-2.5 py-1.5">
+              <span className="flex items-center gap-1.5 text-acid">
+                <span className="h-1.5 w-1.5 rounded-full bg-acid" />
+                {labels.autoModActive}
+              </span>
+              <span className="text-fg-subtle">#{labels.log}</span>
+            </div>
+            <div className="flex min-h-0 flex-1 flex-col justify-between border-l-2 border-acid/70 bg-surface-panel/75 p-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-[10px] font-semibold text-fg">
+                  {labels.modBotName}
                 </span>
-                <span className="truncate text-fg-body">{entry.text}</span>
+                <span className="border border-acid/30 bg-acid/[0.08] px-1.5 py-0.5 text-[7px] uppercase text-acid">
+                  {labels.modEmbedTag}
+                </span>
               </div>
-            ))}
+              <div className="space-y-1.5">
+                {entries.map((entry) => (
+                  <div key={entry.tag} className="flex items-center gap-2">
+                    <span
+                      className="w-10 shrink-0 font-semibold text-[7px] uppercase"
+                      style={{ color: entry.color }}
+                    >
+                      [{entry.tag}]
+                    </span>
+                    <span className="truncate text-fg-body">{entry.text}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center justify-between border-t hairline pt-1.5 text-[7px] uppercase tracking-[0.1em] text-fg-subtle">
+                <span className="truncate">{labels.modStorage}</span>
+                <span className="shrink-0 text-acid">{labels.modCase}</span>
+              </div>
+            </div>
           </div>
         </ChromeFrame>
       );
@@ -299,38 +362,94 @@ export function Mockup({
 
     case "kanban": {
       const cols = [
-        { label: labels.kanbanTodo, cards: 2, accent: false },
-        { label: labels.kanbanDoing, cards: 1, accent: true },
-        { label: labels.kanbanDone, cards: 2, accent: false },
+        {
+          label: labels.kanbanTodo,
+          accent: false,
+          cards: [
+            { priority: labels.priorityHigh, avatar: "A", color: "var(--acid)" },
+            { priority: labels.priorityMed, avatar: "M", color: "var(--mockup-log-cyan)" },
+          ],
+        },
+        {
+          label: labels.kanbanDoing,
+          accent: true,
+          cards: [{ priority: labels.priorityHigh, avatar: "D", color: "var(--mockup-log-violet)" }],
+        },
+        {
+          label: labels.kanbanDone,
+          accent: false,
+          cards: [
+            { priority: labels.priorityLow, avatar: "S", color: "var(--acid)" },
+            { priority: labels.priorityMed, avatar: "A", color: "var(--mockup-log-cyan)" },
+          ],
+        },
       ];
       return (
         <ChromeFrame title={labels.chromeKanban}>
-          <div className="grid flex-1 grid-cols-3 gap-2">
-            {cols.map((col) => (
-              <div key={col.label} className="border hairline bg-surface-panel/75 p-2">
+          <div className="flex flex-1 flex-col gap-2">
+            <div className="flex items-center justify-between gap-2 font-mono text-[7px] uppercase tracking-[0.1em]">
+              <span className="flex items-center gap-1.5 text-acid">
+                <span className="h-1.5 w-1.5 rounded-full bg-acid" />
+                {labels.kanbanLive}
+              </span>
+              <span className="truncate text-fg-subtle">{labels.kanbanCollaborators}</span>
+            </div>
+            <div className="grid min-h-0 flex-1 grid-cols-3 gap-1.5">
+              {cols.map((col) => (
                 <div
-                  className={cn(
-                    "font-mono text-[8px] uppercase tracking-[0.12em]",
-                    col.accent ? "text-acid" : "text-fg-subtle",
-                  )}
+                  key={col.label}
+                  className="flex min-h-0 flex-col border hairline bg-surface-panel/75 p-1.5"
                 >
-                  {col.label}
+                  <div className="flex items-center justify-between gap-1 font-mono text-[7px] uppercase tracking-[0.1em]">
+                    <span className={col.accent ? "text-acid" : "text-fg-subtle"}>
+                      {col.label}
+                    </span>
+                    <span className="text-fg-subtle">{col.cards.length}</span>
+                  </div>
+                  <div className="mt-1.5 flex min-h-0 flex-1 flex-col gap-1.5">
+                    {col.cards.map((card, idx) => (
+                      <div
+                        key={`${card.avatar}-${idx}`}
+                        className={cn(
+                          "border p-1.5",
+                          col.accent && idx === 0
+                            ? "border-acid/40 bg-acid/[0.08]"
+                            : "hairline bg-tint/[0.03]",
+                        )}
+                      >
+                        <div className="flex items-start justify-between gap-1">
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="h-1 w-4/5 bg-line/25" />
+                            <div className="h-1 w-1/2 bg-line/15" />
+                          </div>
+                          <span
+                            className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full font-mono text-[6px] font-semibold text-acid-ink"
+                            style={{ background: card.color }}
+                          >
+                            {card.avatar}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 flex items-center justify-between gap-1">
+                          <span
+                            className={cn(
+                              "border px-1 py-px font-mono text-[6px] uppercase leading-none",
+                              col.accent && idx === 0
+                                ? "border-acid/40 text-acid"
+                                : "border-line/10 text-fg-subtle",
+                            )}
+                          >
+                            {card.priority}
+                          </span>
+                          <span className="font-mono text-[7px] leading-none text-fg-subtle">
+                            ⋮⋮
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="mt-2 space-y-1.5">
-                  {Array.from({ length: col.cards }).map((_, idx) => (
-                    <div
-                      key={idx}
-                      className={cn(
-                        "h-6 border p-1.5",
-                        col.accent ? "border-acid/40 bg-acid/[0.08]" : "hairline bg-tint/[0.03]",
-                      )}
-                    >
-                      <div className="h-1 w-3/4 bg-line/20" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </ChromeFrame>
       );
