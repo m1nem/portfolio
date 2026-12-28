@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "m1nem",
   role: "Developer",
   url: "https://m1nem.dev",
-  email: "kontakt@m1nem.dev",
+  email: "m1nem.dev@proton.me",
   // TODO: add a booking link (Cal.com, Calendly, etc.) to show a "Book a call" CTA.
   bookingUrl: "",
   discordHandle: "m1nemx",
